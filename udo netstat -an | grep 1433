@@ -1,0 +1,14 @@
+[0;1;32m●[0m mssql-server.service - Microsoft SQL Server Database Engine
+     Loaded: loaded (]8;;file://ojt-System-Product-Name/usr/lib/systemd/system/mssql-server.service/usr/lib/systemd/system/mssql-server.service]8;;; [0;1;32menabled[0m; preset: [0;1;32menabled[0m)
+    Drop-In: /etc/systemd/system/mssql-server.service.d
+             └─]8;;file://ojt-System-Product-Name/etc/systemd/system/mssql-server.service.d/override.confoverride.conf]8;;
+     Active: [0;1;32mactive (running)[0m since Fri 2026-03-27 08:41:10 PST; 5ms ago
+       Docs: ]8;;https://docs.microsoft.com/en-us/sql/linuxhttps://docs.microsoft.com/en-us/sql/linux]8;;
+   Main PID: 17591 (sqlservr)
+      Tasks: 1
+     Memory: 3.7M (peak: 3.7M)
+        CPU: 4ms
+     CGroup: /system.slice/mssql-server.service
+             └─[0;38;5;245m17591 /opt/mssql/bin/sqlservr[0m
+
+Mar 27 08:41:10 ojt-System-Product-Name systemd[1]: Started mssql-server.service - Microsoft SQL Server Database Engine.

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HR Login – NSB Engineering</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+  <style>
+    body { background: linear-gradient(135deg, #0a2d6e 0%, #1a9fd4 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .login-card { background: #fff; border-radius: 16px; padding: 40px 36px; width: 100%; max-width: 400px; box-shadow: 0 12px 40px rgba(10,47,110,.25); }
+    .login-logo { text-align: center; margin-bottom: 28px; }
+    .login-logo img { height: 60px; object-fit: contain; }
+    .login-logo h2 { font-size: 18px; color: #0a2d6e; margin-top: 10px; }
+    .login-logo p { font-size: 12px; color: #888; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 16px; }
+    .form-group label { font-size: 12px; font-weight: 600; color: #444; }
+    .form-group input { border: 1px solid #c5d3e8; border-radius: 8px; padding: 11px 14px; font-size: 14px; outline: none; transition: border-color .2s; }
+    .form-group input:focus { border-color: #0a4fa6; }
+    .login-btn { width: 100%; padding: 12px; background: linear-gradient(90deg,#0a4fa6,#1a9fd4); color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 4px; }
+    .login-btn:hover { opacity: .9; }
+    .login-error { background: #f8d7da; color: #721c24; border-radius: 8px; padding: 10px 14px; font-size: 13px; margin-bottom: 14px; display: none; }
+    .login-back { text-align: center; margin-top: 18px; font-size: 12px; color: #888; }
+    .login-back a { color: #0a4fa6; }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <div class="login-logo">
+      <img src="/assets/nsb-logo.png" alt="NSB Logo"/>
+      <h2>HR Portal</h2>
+      <p>NSB Engineering – Internal Access Only</p>
+    </div>
+    <div class="login-error" id="loginError">Invalid username or password.</div>
+    <form id="loginForm">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="username" placeholder="Enter username" required autocomplete="username"/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter password" required autocomplete="current-password"/>
+      </div>
+      <button type="submit" class="login-btn">Login to HR Dashboard</button>
+    </form>
+    <div class="login-back"><a href="/">← Back to Homepage</a></div>
+  </div>
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const err = document.getElementById('loginError');
+      err.style.display = 'none';
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: document.getElementById('username').value,
+          password: document.getElementById('password').value,
+        })
+      });
+      if (res.ok) {
+        window.location.href = '/hr/dashboard.html';
+      } else {
+        err.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

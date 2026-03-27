@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Apply – NSB Engineering</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+  <link rel="stylesheet" href="/css/apply.css"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <img src="/assets/nsb-logo.png" alt="NSB Logo" class="nav-logo-img"/>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/">Home</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#certifications">Certifications</a></li>
+        <li><a href="/careers.html">Careers</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+      <a href="/careers.html" class="nav-cta">← Back to Careers</a>
+      <button class="nav-toggle" id="navToggle">&#9776;</button>
+    </div>
+  </nav>
+
+  <!-- APPLY LAYOUT -->
+  <div class="apply-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="apply-sidebar">
+      <div class="sidebar-header">
+        <img src="/assets/nsb-logo.png" alt="NSB" class="sidebar-logo"/>
+        <div>
+          <strong>NSB Engineering</strong>
+          <small>HR Application System</small>
+        </div>
+      </div>
+
+      <div class="sidebar-position" id="sidebarPosition">
+        <span class="sidebar-label">Applying for</span>
+        <span class="sidebar-pos-title" id="positionTitle">Loading...</span>
+        <span class="sidebar-pos-type" id="positionType">—</span>
+      </div>
+
+      <div class="sidebar-steps">
+        <div class="step-item active" id="step-application">
+          <div class="step-dot"></div>
+          <span>Application</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-item" id="step-review">
+          <div class="step-dot"></div>
+          <span>HR Review</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-item" id="step-interview">
+          <div class="step-dot"></div>
+          <span>Interview</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-item" id="step-result">
+          <div class="step-dot"></div>
+          <span>Result</span>
+        </div>
+      </div>
+
+      <div class="sidebar-ref" id="sidebarRef" style="display:none">
+        <span class="sidebar-label">Reference No.</span>
+        <strong id="refNumber">—</strong>
+      </div>
+
+      <a href="/careers.html" class="sidebar-back">← Back to Careers</a>
+    </aside>
+
+    <!-- MAIN CHAT AREA -->
+    <main class="apply-main">
+
+      <!-- APPLICATION CHAT -->
+      <div class="chat-panel" id="panelApplication">
+        <div class="chat-panel-header">
+          <span class="chat-panel-icon">💬</span>
+          <div>
+            <strong>Application Chat</strong>
+            <small>Applicant View — Chat-Based AQR</small>
+          </div>
+          <span class="chat-status online">● Live</span>
+        </div>
+        <!-- Section Progress Tracker -->
+        <div class="section-tracker" id="sectionTracker">
+          <div class="tracker-steps" id="trackerSteps"></div>
+        </div>
+        <div class="chat-messages-area" id="appMessages">
+          <!-- messages injected here -->
+        </div>
+        <div class="chat-chips-row" id="appChips"></div>
+        <div class="chat-input-row">
+          <input type="text" id="appInput" placeholder="Type your answer..." autocomplete="off"/>
+          <label class="upload-btn" id="uploadLabel" style="display:none" title="Upload Resume PDF">
+            📎
+            <input type="file" id="resumeFile" accept=".pdf" style="display:none"/>
+          </label>
+          <button id="appSend">➤</button>
+        </div>
+      </div>
+
+      <!-- DIVIDER (HR only - hidden for applicants) -->
+      <div class="panel-divider" style="display:none">
+        <div class="divider-line"></div>
+        <span>HR Interview View</span>
+        <div class="divider-line"></div>
+      </div>
+
+      <!-- INTERVIEW CHAT (HR only - hidden for applicants) -->
+      <div class="chat-panel" id="panelInterview" style="display:none">
+        <div class="chat-panel-header">
+          <span class="chat-panel-icon">🎙️</span>
+          <div>
+            <strong>Interview Chat</strong>
+            <small>Initial Interview — HR / Interviewer View</small>
+          </div>
+          <div class="interview-stage-btns">
+            <button class="stage-btn active" id="btnInitial" onclick="loadInterview('initial')">Initial</button>
+            <button class="stage-btn" id="btnFinal" onclick="loadInterview('final')">Final</button>
+          </div>
+        </div>
+        <div class="chat-messages-area" id="intMessages">
+          <div class="int-intro">Select <strong>Initial</strong> or <strong>Final</strong> interview above to load guide questions.</div>
+        </div>
+        <div class="int-recommendation" id="intRecommendation" style="display:none">
+          <span>Recommendation:</span>
+          <button class="rec-btn green" onclick="setRecommendation('Passed')">✔ Passed</button>
+          <button class="rec-btn yellow" onclick="setRecommendation('Hold/File')">Hold/File</button>
+          <button class="rec-btn red" onclick="setRecommendation('Did not qualify')">✗ Did not qualify</button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- REVIEW MODAL -->
+  <div class="review-overlay" id="reviewModal" style="display:none">
+    <div class="review-card">
+      <div class="review-header">
+        <div>
+          <h3>📋 Review Your Application</h3>
+          <p>Please review and edit your information before final submission.</p>
+        </div>
+        <span class="review-ref" id="reviewRef"></span>
+      </div>
+      <div class="review-tabs">
+        <button class="rtab active" onclick="switchReviewTab('personal')">Personal Info</button>
+        <button class="rtab" onclick="switchReviewTab('education')">Education</button>
+        <button class="rtab" onclick="switchReviewTab('training')">Trainings</button>
+        <button class="rtab" onclick="switchReviewTab('license')">Licenses</button>
+        <button class="rtab" onclick="switchReviewTab('employment')">Employment</button>
+        <button class="rtab" onclick="switchReviewTab('other')">Other Info</button>
+        <button class="rtab" onclick="switchReviewTab('declaration')">Declaration</button>
+      </div>
+      <div class="review-body" id="reviewBody"></div>
+      <div class="review-footer">
+        <button class="review-btn-submit" id="reviewSubmitBtn" onclick="submitFinal()">✅ Confirm &amp; Submit Application</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/apply.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

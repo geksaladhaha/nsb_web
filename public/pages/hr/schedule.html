@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Schedule – NSB HR</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+  <link rel="stylesheet" href="/css/dashboard.css"/>
+  <link rel="stylesheet" href="/css/hr-pages.css"/>
+</head>
+<body class="hr-body">
+  <aside class="hr-sidebar">
+    <div class="hr-sidebar-logo"><img src="/assets/nsb-logo.png" alt="NSB"/></div>
+    <nav class="hr-nav">
+      <a href="/hr/dashboard.html" class="hr-nav-item">🏠 Dashboard</a>
+      <a href="/hr/applicants.html" class="hr-nav-item">👥 Applicants</a>
+      <a href="/hr/schedule.html" class="hr-nav-item">📅 Schedule</a>
+      <a href="/hr/interviews.html" class="hr-nav-item">🎙️ Interviews</a>
+      <a href="/hr/positions.html" class="hr-nav-item">💼 Positions</a>
+      <a href="/hr/bot-logs.html" class="hr-nav-item">💬 Bot Logs</a>
+      <a href="/hr/reports.html" class="hr-nav-item">📊 Reports</a>
+    </nav>
+    <div class="hr-sidebar-footer"><span id="sidebarUser">—</span><button id="logoutBtn">Logout</button></div>
+  </aside>
+  <div class="hr-main">
+    <header class="hr-topbar">
+      <div><h1>📅 Interview Schedule</h1><p id="todayDate"></p></div>
+      <div class="topbar-right">
+        <span class="topbar-user" id="topbarUser">Loading...</span>
+        <button class="btn-primary" onclick="document.getElementById('addSchedModal').style.display='flex'">+ Add Schedule</button>
+      </div>
+    </header>
+    <div class="page-header">
+      <div class="page-header-text">
+        <h2>Interview Schedule</h2>
+        <p>View and manage all scheduled interviews. Add new slots and track interview stages.</p>
+      </div>
+      <div class="page-header-actions">
+        <button class="btn-white" onclick="document.getElementById('addSchedModal').style.display='flex'">+ Add Schedule</button>
+      </div>
+    </div>
+    <div class="week-strip" id="weekStrip"></div>
+    <div class="summary-strip" id="schedSummary"></div>
+    <div class="hr-content">
+      <div class="filter-row">
+        <input type="date" id="dateFilter" class="hr-input" style="max-width:200px"/>
+        <select id="stageFilter" class="hr-select"><option value="">All Stages</option><option>Initial</option><option>Final</option></select>
+      </div>
+      <div id="schedTimeline" class="timeline"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="addSchedModal" style="display:none">
+    <div class="modal-card">
+      <div class="modal-header"><strong>Add Interview Schedule</strong><button class="modal-close" onclick="document.getElementById('addSchedModal').style.display='none'">✕</button></div>
+      <div class="modal-body">
+        <div class="form-group"><label>Applicant</label><select id="applicantSelect" class="hr-select"><option value="">Loading...</option></select></div>
+        <div class="form-group"><label>Stage</label><select id="stageSelect" class="hr-select"><option>Initial</option><option>Final</option></select></div>
+        <div class="form-group"><label>Date</label><input type="date" id="newDate" class="hr-input"/></div>
+        <div class="form-group"><label>Time</label><input type="time" id="newTime" class="hr-input"/></div>
+        <div class="form-group"><label>Location</label><input type="text" id="newLocation" class="hr-input" value="NSB Engineering Office"/></div>
+      </div>
+      <div class="modal-footer"><button class="btn-primary" onclick="addSchedule()">Save Schedule</button></div>
+    </div>
+  </div>
+
+  <script src="/js/hr-common.js"></script>
+  <script src="/js/schedule-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Positions – NSB HR</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+  <link rel="stylesheet" href="/css/dashboard.css"/>
+  <link rel="stylesheet" href="/css/hr-pages.css"/>
+</head>
+<body class="hr-body">
+  <aside class="hr-sidebar">
+    <div class="hr-sidebar-logo"><img src="/assets/nsb-logo.png" alt="NSB"/></div>
+    <nav class="hr-nav">
+      <a href="/hr/dashboard.html" class="hr-nav-item">🏠 Dashboard</a>
+      <a href="/hr/applicants.html" class="hr-nav-item">👥 Applicants</a>
+      <a href="/hr/schedule.html" class="hr-nav-item">📅 Schedule</a>
+      <a href="/hr/interviews.html" class="hr-nav-item">🎙️ Interviews</a>
+      <a href="/hr/positions.html" class="hr-nav-item">💼 Positions</a>
+      <a href="/hr/bot-logs.html" class="hr-nav-item">💬 Bot Logs</a>
+      <a href="/hr/reports.html" class="hr-nav-item">📊 Reports</a>
+    </nav>
+    <div class="hr-sidebar-footer"><span id="sidebarUser">—</span><button id="logoutBtn">Logout</button></div>
+  </aside>
+  <div class="hr-main">
+    <header class="hr-topbar">
+      <div><h1>💼 Job Positions</h1><p id="todayDate"></p></div>
+      <div class="topbar-right">
+        <span class="topbar-user" id="topbarUser">Loading...</span>
+        <button class="btn-primary" onclick="document.getElementById('addPosModal').style.display='flex'">+ Add Position</button>
+      </div>
+    </header>
+    <div class="page-header">
+      <div class="page-header-text">
+        <h2>Job Position Management</h2>
+        <p>Manage open and closed job positions. Add new roles or toggle availability for applicants.</p>
+      </div>
+      <div class="page-header-actions">
+        <button class="btn-white" onclick="document.getElementById('addPosModal').style.display='flex'">+ Add Position</button>
+      </div>
+    </div>
+    <div class="summary-strip" id="posSummary"></div>
+    <div class="hr-content">
+      <div id="posGrid" class="pos-grid"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="addPosModal" style="display:none">
+    <div class="modal-card">
+      <div class="modal-header"><strong>Add Job Position</strong><button class="modal-close" onclick="document.getElementById('addPosModal').style.display='none'">✕</button></div>
+      <div class="modal-body">
+        <div class="form-group"><label>Title *</label><input type="text" id="posTitle" class="hr-input" placeholder="e.g. Mechanical Engineer"/></div>
+        <div class="form-group"><label>Division</label><input type="text" id="posDivision" class="hr-input" placeholder="e.g. Mechanical Division"/></div>
+        <div class="form-group"><label>Type</label>
+          <select id="posType" class="hr-select"><option>Full-time</option><option>Part-time</option><option>Project-based</option></select></div>
+        <div class="form-group"><label>Location</label><input type="text" id="posLocation" class="hr-input" placeholder="e.g. Cebu / Taguig, PH"/></div>
+        <div class="form-group"><label>Description</label><textarea id="posDesc" class="hr-input" rows="3" placeholder="Job description..."></textarea></div>
+      </div>
+      <div class="modal-footer"><button class="btn-primary" onclick="addPosition()">Save Position</button></div>
+    </div>
+  </div>
+
+  <script src="/js/hr-common.js"></script>
+  <script src="/js/positions-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HR Dashboard – NSB Engineering</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+  <link rel="stylesheet" href="/css/dashboard.css"/>
+</head>
+<body class="hr-body">
+
+  <!-- SIDEBAR -->
+  <aside class="hr-sidebar">
+    <div class="hr-sidebar-logo">
+      <img src="/assets/nsb-logo.png" alt="NSB"/>
+    </div>
+    <nav class="hr-nav">
+      <a href="/hr/dashboard.html" class="hr-nav-item active">🏠 Dashboard</a>
+      <a href="/hr/applicants.html" class="hr-nav-item">👥 Applicants</a>
+      <a href="/hr/schedule.html" class="hr-nav-item">📅 Schedule</a>
+      <a href="/hr/interviews.html" class="hr-nav-item">🎙️ Interviews</a>
+      <a href="/hr/positions.html" class="hr-nav-item">💼 Positions</a>
+      <a href="/hr/bot-logs.html" class="hr-nav-item">💬 Bot Logs</a>
+      <a href="/hr/reports.html" class="hr-nav-item">📊 Reports</a>
+    </nav>
+    <div class="hr-sidebar-footer">
+      <span id="sidebarUser">—</span>
+      <button id="logoutBtn">Logout</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="hr-main">
+
+    <!-- TOP BAR -->
+    <header class="hr-topbar">
+      <div>
+        <h1>HR Dashboard</h1>
+        <p id="todayDate"></p>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-user" id="topbarUser">Loading...</span>
+        <a href="/" class="topbar-link">View Site →</a>
+      </div>
+    </header>
+
+    <!-- STATS -->
+    <div class="hr-stats">
+      <div class="stat-card-hr blue">
+        <div class="stat-icon">💼</div>
+        <div><span class="stat-val" id="statPositions">—</span><span class="stat-lbl">Open Positions</span></div>
+      </div>
+      <div class="stat-card-hr teal">
+        <div class="stat-icon">👥</div>
+        <div><span class="stat-val" id="statApplicants">—</span><span class="stat-lbl">Total Applicants</span></div>
+      </div>
+      <div class="stat-card-hr orange">
+        <div class="stat-icon">📅</div>
+        <div><span class="stat-val" id="statToday">—</span><span class="stat-lbl">Interviews Today</span></div>
+      </div>
+      <div class="stat-card-hr green">
+        <div class="stat-icon">✅</div>
+        <div><span class="stat-val" id="statHired">—</span><span class="stat-lbl">For Hiring</span></div>
+      </div>
+      <div class="stat-card-hr red">
+        <div class="stat-icon">❌</div>
+        <div><span class="stat-val" id="statRejected">—</span><span class="stat-lbl">Rejected</span></div>
+      </div>
+    </div>
+
+    <!-- PANELS -->
+    <div class="hr-panels">
+
+      <!-- RECENT APPLICANTS -->
+      <div class="hr-panel">
+        <div class="hr-panel-header">
+          <strong>Recent Applicants</strong>
+          <a href="#" class="panel-link">View All →</a>
+        </div>
+        <table class="hr-table">
+          <thead><tr><th>Name</th><th>Position</th><th>Status</th><th>Date</th><th>Action</th></tr></thead>
+          <tbody id="applicantsTable">
+            <tr><td colspan="5" class="loading-row">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="hr-panel-col">
+
+        <!-- INTERVIEW SCHEDULE -->
+        <div class="hr-panel">
+          <div class="hr-panel-header">
+            <strong>Today's Schedule</strong>
+            <a href="#" class="panel-link">Full Schedule →</a>
+          </div>
+          <ul class="schedule-list" id="scheduleList">
+            <li class="loading-row">Loading...</li>
+          </ul>
+        </div>
+
+        <!-- PIPELINE -->
+        <div class="hr-panel">
+          <div class="hr-panel-header"><strong>Recruitment Pipeline</strong></div>
+          <div class="pipeline-cols">
+            <div class="pipeline-col">
+              <div class="pipeline-label pending">Pending</div>
+              <div class="pipeline-count" id="pipePending">—</div>
+            </div>
+            <div class="pipeline-col">
+              <div class="pipeline-label shortlisted">Shortlisted</div>
+              <div class="pipeline-count" id="pipeShortlisted">—</div>
+            </div>
+            <div class="pipeline-col">
+              <div class="pipeline-label interview">Interview</div>
+              <div class="pipeline-count" id="pipeInterview">—</div>
+            </div>
+            <div class="pipeline-col">
+              <div class="pipeline-label hired">Hired</div>
+              <div class="pipeline-count" id="pipeHired">—</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- end hr-main -->
+
+  <script src="/js/hr-common.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Applicants – NSB HR</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+  <link rel="stylesheet" href="/css/dashboard.css"/>
+  <link rel="stylesheet" href="/css/hr-pages.css"/>
+</head>
+<body class="hr-body">
+  <aside class="hr-sidebar">
+    <div class="hr-sidebar-logo"><img src="/assets/nsb-logo.png" alt="NSB"/></div>
+    <nav class="hr-nav">
+      <a href="/hr/dashboard.html" class="hr-nav-item">🏠 Dashboard</a>
+      <a href="/hr/applicants.html" class="hr-nav-item">👥 Applicants</a>
+      <a href="/hr/schedule.html" class="hr-nav-item">📅 Schedule</a>
+      <a href="/hr/interviews.html" class="hr-nav-item">🎙️ Interviews</a>
+      <a href="/hr/positions.html" class="hr-nav-item">💼 Positions</a>
+      <a href="/hr/bot-logs.html" class="hr-nav-item">💬 Bot Logs</a>
+      <a href="/hr/reports.html" class="hr-nav-item">📊 Reports</a>
+    </nav>
+    <div class="hr-sidebar-footer"><span id="sidebarUser">—</span><button id="logoutBtn">Logout</button></div>
+  </aside>
+  <div class="hr-main">
+    <header class="hr-topbar">
+      <div><h1>👥 Applicants</h1><p id="todayDate"></p></div>
+      <div class="topbar-right"><span class="topbar-user" id="topbarUser">Loading...</span><a href="/" class="topbar-link">View Site →</a></div>
+    </header>
+    <div class="page-header">
+      <div class="page-header-text">
+        <h2>Applicant Management</h2>
+        <p>View, filter, and manage all job applicants. Update statuses, schedule interviews, and send auto-generated messages.</p>
+      </div>
+      <div class="page-header-actions">
+        <a href="/careers.html" target="_blank" class="btn-white">View Careers Page →</a>
+      </div>
+    </div>
+    <div class="summary-strip" id="appSummary"></div>
+    <div class="hr-content">
+      <div class="filter-row">
+        <input type="text" id="searchInput" placeholder="🔍 Search name, position..." class="hr-search"/>
+        <select id="statusFilter" class="hr-select">
+          <option value="">All Status</option>
+          <option>Pending</option><option>Shortlisted</option><option>For Interview</option>
+          <option>Passed</option><option>Hold</option><option>Rejected</option><option>Hired</option>
+        </select>
+      </div>
+      <div class="hr-panel">
+        <table class="hr-table">
+          <thead><tr><th>Ref No.</th><th>Name</th><th>Position</th><th>Type</th><th>Status</th><th>Date Applied</th><th>Actions</th></tr></thead>
+          <tbody id="appTable"><tr><td colspan="7" class="loading-row">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE MODAL -->
+  <div class="modal-overlay" id="profileModal" style="display:none">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <strong id="modalName">Applicant Profile</strong>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-tabs">
+        <button class="tab-btn active" onclick="switchTab('info')">Personal Info</button>
+        <button class="tab-btn" onclick="switchTab('edu')">Education</button>
+        <button class="tab-btn" onclick="switchTab('emp')">Employment</button>
+        <button class="tab-btn" onclick="switchTab('interview')">Interview Answers</button>
+      </div>
+      <div class="modal-body" id="modalBody">Loading...</div>
+      <div class="modal-footer">
+        <select id="statusSelect" class="hr-select"></select>
+        <button class="btn-primary" onclick="saveStatus()">Save Status</button>
+        <button class="btn-outline-blue" onclick="openScheduleFromProfile()">📅 Schedule Interview</button>
+        <button class="btn-outline-blue" onclick="openSendMessage()">📧 Send Message</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCHEDULE MODAL -->
+  <div class="modal-overlay" id="schedModal" style="display:none">
+    <div class="modal-card">
+      <div class="modal-header"><strong>Schedule Interview</strong><button class="modal-close" onclick="document.getElementById('schedModal').style.display='none'">✕</button></div>
+      <div class="modal-body">
+        <div class="form-group"><label>Stage</label>
+          <select id="schedStage" class="hr-select"><option>Initial</option><option>Final</option></select></div>
+        <div class="form-group"><label>Date</label><input type="date" id="schedDate" class="hr-input"/></div>
+        <div class="form-group"><label>Time</label><input type="time" id="schedTime" class="hr-input"/></div>
+        <div class="form-group"><label>Location</label><input type="text" id="schedLocation" class="hr-input" value="NSB Engineering Office"/></div>
+      </div>
+      <div class="modal-footer"><button class="btn-primary" onclick="saveSchedule()">Save Schedule</button></div>
+    </div>
+  </div>
+
+  <!-- MESSAGE MODAL -->
+  <div class="modal-overlay" id="msgModal" style="display:none">
+    <div class="modal-card">
+      <div class="modal-header"><strong>Send Auto Message</strong><button class="modal-close" onclick="document.getElementById('msgModal').style.display='none'">✕</button></div>
+      <div class="modal-body">
+        <div class="form-group"><label>Template</label>
+          <select id="msgTemplate" class="hr-select" onchange="previewMsg()">
+            <option value="application_submitted">Application Acknowledgement</option>
+            <option value="shortlisted">Interview Invitation</option>
+            <option value="initial_passed">Initial Interview Passed</option>
+            <option value="final_hire">Job Offer</option>
+            <option value="final_hold">Application on Hold</option>
+            <option value="final_reject">Application Rejected</option>
+            <option value="onboarding">Onboarding Documents</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Preview</label><div id="msgPreview" class="msg-preview"></div></div>
+      </div>
+      <div class="modal-footer"><button class="btn-primary" onclick="sendMessage()">Send Message</button></div>
+    </div>
+  </div>
+
+  <script src="/js/hr-common.js"></script>
+  <script src="/js/applicants-page.js"></script>
+</body>
+</html>
